@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Enquiry Management System</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2></h2>
+                <p id="userDisplay">User</p>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="index.html" class="menu-item" style="color: #4472C4; font-weight: bold;">
+                        <span class="icon">🏠</span> Home
+                    </a></li>
+                    <li><a href="#dashboard" class="menu-item active" data-page="dashboard">
+                        <span class="icon">📊</span> Dashboard
+                    </a></li>
+                    <li><a href="#enquiries" class="menu-item" data-page="enquiries">
+                        <span class="icon">📋</span> All Enquiries
+                    </a></li>
+                    <li><a href="#reminders" class="menu-item" data-page="reminders">
+                        <span class="icon">🔔</span> Today's Reminders
+                    </a></li>
+                    <li><a href="#pending" class="menu-item" data-page="pending">
+                        <span class="icon">⏳</span> Pending Follow-ups
+                    </a></li>
+                    <li id="adminMenu" style="display:none;">
+                        <a href="#users" class="menu-item" data-page="users">
+                            <span class="icon">👥</span> Users
+                        </a>
+                    </li>
+                    <li><a href="#" id="logoutBtn" class="menu-item logout">
+                        <span class="icon">🚪</span> Logout
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="top-bar-left">
+                    <button class="toggle-sidebar" id="toggleSidebar">☰</button>
+                    <h1 id="pageTitle">Dashboard</h1>
+                </div>
+                <div class="top-bar-right">
+                    <button class="btn btn-sm btn-success" id="refreshBtn" title="Refresh">🔄 Refresh</button>
+                    <button class="btn btn-sm btn-info" id="exportBtn" title="Export">📥 Export</button>
+                </div>
+            </div>
+            
+            <!-- Pages Container -->
+            <div class="pages-container">
+                <!-- Dashboard Page -->
+                <div class="page" id="dashboard-page">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #4472C4;">📊</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="totalEnquiries">0</div>
+                                <div class="stat-label">Total Enquiries</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #70AD47;">✓</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="convertedCount">0</div>
+                                <div class="stat-label">Converted</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #FFC000;">⏳</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="followupCount">0</div>
+                                <div class="stat-label">Follow-ups Needed</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #FF6B6B;">🔔</div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="todayRemindersCount">0</div>
+                                <div class="stat-label">Today's Reminders</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-row">
+                        <div class="dashboard-card">
+                            <h3>Status Distribution</h3>
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <h3>Conversion Rate</h3>
+                            <div class="conversion-rate">
+                                <div id="conversionRate" class="rate-percentage">0%</div>
+                                <p>Total converted enquiries</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <h3>Enquiries by Source</h3>
+                        <div id="sourceChart" class="chart-container"></div>
+                    </div>
+                </div>
+                
+                <!-- All Enquiries Page -->
+                <div class="page" id="enquiries-page" style="display:none;">
+                    <div class="page-header">
+                        <h2>All Enquiries</h2>
+                        <div class="search-filters">
+                            <input type="text" id="searchInput" placeholder="Search by name or mobile..." class="search-box">
+                            <select id="statusFilter" class="filter-select">
+                                <option value="">All Status</option>
+                                <option value="New">New</option>
+                                <option value="Contacted">Contacted</option>
+                                <option value="Follow-up">Follow-up</option>
+                                <option value="Converted">Converted</option>
+                                <option value="Lost">Lost</option>
+                            </select>
+                            <input type="date" id="dateFilter" class="filter-select">
+                            <select id="sortFilter" class="filter-select">
+                                <option value="newest">Newest First</option>
+                                <option value="oldest">Oldest First</option>
+                                <option value="pending">Pending Follow-ups</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="enquiry-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Mobile</th>
+                                    <th>Email</th>
+                                    <th>Source</th>
+                                    <th>Product/Service</th>
+                                    <th>Status</th>
+                                    <th>Created</th>
+                                    <th>Last Contact</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="enquiriesTableBody">
+                                <tr><td colspan="10" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="pagination" id="paginationContainer"></div>
+                </div>
+                
+                <!-- Today's Reminders Page -->
+                <div class="page" id="reminders-page" style="display:none;">
+                    <div class="page-header">
+                        <h2>Today's Follow-up Reminders</h2>
+                    </div>
+                    
+                    <div id="todayRemindersContainer" class="reminders-container">
+                        <p class="text-center">Loading...</p>
+                    </div>
+                </div>
+                
+                <!-- Pending Follow-ups Page -->
+                <div class="page" id="pending-page" style="display:none;">
+                    <div class="page-header">
+                        <h2>All Pending Follow-ups</h2>
+                    </div>
+                    
+                    <div id="pendingRemindersContainer" class="reminders-container">
+                        <p class="text-center">Loading...</p>
+                    </div>
+                </div>
+                
+                <!-- Users Management Page -->
+                <div class="page" id="users-page" style="display:none;">
+                    <div class="page-header">
+                        <h2>User Management</h2>
+                        <button class="btn btn-primary" id="addUserBtn">+ Add User</button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table class="users-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Modals -->
+    <!-- Enquiry Detail Modal -->
+    <div class="modal" id="enquiryModal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Enquiry Details</h2>
+                <button class="modal-close" onclick="closeModal('enquiryModal')">&times;</button>
+            </div>
+            <div class="modal-body" id="enquiryModalBody">
+                <!-- Content will be filled dynamically -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Add/Edit User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="userModalTitle">Add User</h2>
+                <button class="modal-close" onclick="closeModal('userModal')">&times;</button>
+            </div>
+            <form id="userForm" class="modal-body">
+                <div class="form-group">
+                    <label for="userUsername">Username</label>
+                    <input type="text" id="userUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPassword">Password</label>
+                    <input type="password" id="userPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Role</label>
+                    <select id="userRole">
+                        <option value="staff">Staff</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Save User</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('userModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Enquiries</h2>
+                <button class="modal-close" onclick="closeModal('exportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Choose format to export:</p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="exportCsvBtn">📥 Export as CSV</button>
+                    <button class="btn btn-primary" id="exportExcelBtn">📥 Export as Excel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reminder Modal -->
+    <div class="modal" id="reminderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Set Follow-up Reminder</h2>
+                <button class="modal-close" onclick="closeModal('reminderModal')">&times;</button>
+            </div>
+            <form id="reminderForm" class="modal-body">
+                <div class="form-group">
+                    <label for="reminderDate">Reminder Date & Time</label>
+                    <input type="datetime-local" id="reminderDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="reminderType">Reminder Type</label>
+                    <select id="reminderType">
+                        <option value="call">Phone Call</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="email">Email</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="reminderNotes">Notes</label>
+                    <textarea id="reminderNotes" rows="3" placeholder="Add any notes for this reminder..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Set Reminder</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('reminderModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+    
+    <script src="assets/js/api.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

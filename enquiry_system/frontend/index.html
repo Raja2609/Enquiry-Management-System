@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Om Motors enquiry management system</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4472C4 0%, #2d5aa0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #4472C4;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        
+        .subtitle {
+            color: #999;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+        
+        .feature-list {
+            text-align: left;
+            margin: 30px 0;
+            line-height: 1.8;
+        }
+        
+        .feature-list li {
+            list-style: none;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .feature-list li:before {
+            content: "✓ ";
+            color: #70AD47;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #4472C4;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2d5aa0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(68, 114, 196, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-secondary:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+        
+        .info-box {
+            background: #f5f7fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin: 20px 0;
+            font-size: 13px;
+            color: #666;
+            text-align: left;
+        }
+        
+        .info-box strong {
+            color: #4472C4;
+        }
+        
+        @media (max-width: 500px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 22px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1> Om Motors </h1>
+        <p class="subtitle">Manage customer enquiries</p>
+        
+        
+
+        
+        <div class="buttons">
+            <a href="enquiry.html" class="btn btn-primary">Submit Enquiry</a>
+            <a href="login.html" class="btn btn-secondary">Admin Login</a>
+        </div>
+        
+        <div class="info-box" style="margin-top: 30px; font-size: 12px;">
+             📞 For more details: 9516823293
+             📧 Email: ommotors9516@gmail.com
+        </div>
+    </div>
+</body>
+</html>
